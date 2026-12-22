@@ -10,6 +10,13 @@
 	overflow: auto;
 }
 
+/* Wide tables in a definition scroll sideways instead of stretching the popover or modal */
+.definition-content table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
 .definition-popover-filename {
 	color: var(--text-faint);
 	float: right;

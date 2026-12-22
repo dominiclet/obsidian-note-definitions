@@ -27,7 +27,9 @@ export class DefinitionModal extends Component {
 		this.modal.contentEl.createEl("i", {
 			text: definition.aliases.join(", "),
 		});
+		// markdown-rendered applies Obsidian's reading view styles, e.g. table borders and padding
 		const defContent = this.modal.contentEl.createEl("div", {
+			cls: "markdown-rendered definition-content",
 			attr: {
 				ctx: "def-popup",
 			},
