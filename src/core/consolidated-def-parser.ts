@@ -259,9 +259,7 @@ export class ConsolidatedDefParser extends BaseDefParser {
 		return {
 			key: this.headerToKey(blk.header),
 			word: blk.header,
-			aliases: blk.aliases.concat(
-				this.calculatePlurals([blk.header].concat(blk.aliases)),
-			),
+			aliases: this.buildAliases(blk.header, blk.aliases),
 			definition: blk.body.trim(),
 			notes: blk.notes.trim(),
 			file: this.file,
