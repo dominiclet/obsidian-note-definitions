@@ -138,7 +138,11 @@ export class DefinitionPopover extends Component {
 		if (def.aliases.length > 0 && popoverSettings.displayAliases) {
 			el.createEl("i", { text: def.aliases.join(", ") });
 		}
-		const contentEl = el.createEl("div");
+		// markdown-rendered applies Obsidian's reading view styles, e.g. table borders and padding,
+		// to the rendered definition
+		const contentEl = el.createEl("div", {
+			cls: "markdown-rendered definition-content",
+		});
 		contentEl.setAttr("ctx", "def-popup");
 
 		const currComponent = this;
