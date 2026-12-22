@@ -10,6 +10,12 @@
 	overflow: auto;
 }
 
+/* markdown-rendered drops the top margin of the definition's first block, which sat below the aliases.
+   Put the gap back on the container, so it collapses with the title's margin as before when there are no aliases */
+.definition-content {
+	margin-top: var(--p-spacing);
+}
+
 /* Wide tables in a definition scroll sideways instead of stretching the popover or modal */
 .definition-content table {
 	display: block;
