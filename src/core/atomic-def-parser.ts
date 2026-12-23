@@ -35,9 +35,7 @@ export class AtomicDefParser extends BaseDefParser {
 
 		let key = this.parseSettings.enableCaseSensitive ? this.file.basename : this.file.basename.toLowerCase();
 		
-		aliases = aliases.concat(
-			this.calculatePlurals([key].concat(aliases)),
-		);
+		aliases = this.buildAliases(key, aliases);
 
 		const def = {
 			key: key,
